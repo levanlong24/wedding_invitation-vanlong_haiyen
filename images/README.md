@@ -6,6 +6,28 @@ Khung nào chưa có ảnh sẽ hiện ô sọc kèm tên file cần thêm. Thê
 > Mẹo: nén ảnh trước khi đưa lên (dùng https://squoosh.app hoặc https://tinypng.com).
 > Mỗi ảnh nên **dưới 500KB** (riêng ảnh bìa dưới 800KB) để thiệp mở nhanh trên điện thoại.
 
+## ⚡ Bản ảnh nhẹ cho điện thoại (`-m.jpg`)
+
+Ảnh bìa (`slide/`), chuyện tình (`our-love-story/`) và album (`album/`) có thêm bản nhẹ đặt cạnh ảnh gốc,
+cùng tên thêm đuôi `-m.jpg` (vd `slide1.jpg` → `slide1-m.jpg`), **cùng tỉ lệ khung hình**, chỉ nhỏ hơn.
+- Điện thoại dùng bản `-m`; máy tính dùng ảnh gốc. Album luôn hiện bản `-m`, bấm phóng to mới tải ảnh gốc.
+- Thiếu bản `-m` thì thiệp tự dùng ảnh gốc (vẫn chạy, chỉ chậm hơn).
+
+Thêm/đổi ảnh thì tạo lại bản `-m` bằng Terminal (macOS, chạy trong thư mục `images`):
+
+```sh
+for f in slide/slide*.jpg;  do case $f in *-m.jpg) ;; *) sips --resampleWidth 1600 -s format jpeg -s formatOptions 80 "$f" --out "${f%.*}-m.jpg";; esac; done
+for f in album/album*.jpg;  do case $f in *-m.jpg) ;; *) sips --resampleWidth 900  -s format jpeg -s formatOptions 80 "$f" --out "${f%.*}-m.jpg";; esac; done
+for f in our-love-story/*;  do case $f in *-m.jpg) ;; *) sips --resampleWidth 1080 -s format jpeg -s formatOptions 80 "$f" --out "${f%.*}-m.jpg";; esac; done
+```
+
+Ảnh gốc từ máy ảnh (vd 4000×6000, thư mục `Ảnh cưới/`) thu nhỏ trước theo chiều ngang, **xuất thẳng từ ảnh gốc** (đừng thu nhỏ từ ảnh đã nén, ảnh sẽ mờ dần):
+- Ảnh bìa `slide/`: rộng **2400** · Album `album/`: rộng **1600** · Chuyện tình: rộng **1400**
+- `sips --resampleWidth 2400 -s format jpeg -s formatOptions 80 anh-goc.jpg --out slide/slideX.jpg`
+
+> Vì sao các con số này: điện thoại đời mới có mật độ điểm ảnh gấp 3 (iPhone màn 390 điểm = 1170 điểm ảnh thật, cao ~2530).
+> Ảnh nhỏ hơn mức đó sẽ bị trình duyệt phóng to → mờ. Chất lượng JPEG dưới ~75 bắt đầu thấy nhòe ở da và voan.
+
 | File | Vị trí | Hướng / tỉ lệ | Kích thước gợi ý | Nên chọn ảnh gì |
 |---|---|---|---|---|
 | *(tùy ý, khai báo trong `js/config.js` → `heroSlides`)* | Ảnh bìa dạng slide chạy vô tận. Ảnh đầu tiên trong danh sách hiện đầu tiên | **Ngang** cho máy tính (có thể thêm bản **dọc** cho điện thoại qua `mobile:`) | 2400×1350 (ngang) / 1080×1920 (dọc) | Những tấm đẹp nhất. Nửa dưới thoáng, hơi tối để chữ tên nổi rõ |
