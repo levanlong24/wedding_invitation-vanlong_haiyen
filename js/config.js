@@ -185,7 +185,8 @@ window.WEDDING = {
 
   /* ---------- NHẠC NỀN ----------
      🎵 Đặt file nhạc vào music/song.mp3 (nên < 5MB). Để '' nếu không dùng nhạc. */
-  music: 'music/i_do.mp3',
+  // i_do_noi.m4a = trọn bài i_do_1 → nối liền (đúng phách) sang I_do từ đoạn verse 2, hết bài thì lặp lại từ đầu.
+  music: 'music/i_do_noi.m4a',
   musicVolume: 0.3,                      // Âm lượng nhạc nền: 0 = tắt, 1 = to nhất (đang để 30%)
   musicFadeIn: 5,                        // Số giây nhạc to dần từ im lặng tới mức trên
 
